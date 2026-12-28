@@ -1,0 +1,126 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data Disease;
+5          input  ID AGE SES SECT Y SAVINGS;
+6          cards;
+203        	;;;;
+204        	run; quit;
+
+NOTE: The data set WORK.DISEASE has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+205
+206        proc genmod data=disease descending;
+207           class SES SECT SAVINGS ;
+208           model Y = AGE SES SECT SAVINGS /dist=binomial link=logit;
+209           estimate 'Age estimate for 5 years' Age 5 / exp;
+210           estimate 'Age estimate for 1 year' Age 1 / exp;
+211        run;
+NOTE: PROC GENMOD is modeling the probability that Y='1'. One way to change this to model the probability that Y='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+212
+213
+214        proc genmod data=disease descending;
+215           class SES SECT SAVINGS ;
+216           model Y = AGE SES SECT SAVINGS SES*AGE/dist=binomial link=logit;
+217           estimate 'Age effect for SES 1' Age 5 SES*AGE 5 0 0 / exp;
+218           estimate 'Age effect for SES 2' Age 5 SES*AGE 0 5 0 / exp;
+219           estimate 'Age effect for SES 3' Age 5 SES*AGE 0 0 5 / exp;
+220        run;
+NOTE: PROC GENMOD is modeling the probability that Y='1'. One way to change this to model the probability that Y='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+221
+222
+223        proc genmod data=disease descending;
+224           class SES SECT SAVINGS ;
+225           model Y = AGE SES SECT SAVINGS SES*AGE/dist=binomial link=logit;
+226             estimate 'Age effect for SES 1' Age 1 SES*AGE 1 0 0 / exp;
+227           estimate 'Age effect for SES 2' Age 1 SES*AGE 0 1 0 / exp;
+228           estimate 'Age effect for SES 3' Age 1 SES*AGE 0 0 1 / exp;
+229        run;
+NOTE: PROC GENMOD is modeling the probability that Y='1'. One way to change this to model the probability that Y='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: The Pearson chi-square and deviance are not computed since the AGGREGATE option is not specified.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+230
+231
+232
+233        data Children;
+234        input  cell dur $   res $ educ $ avg   var    n;
+235        cards;
+306        ;;;;
+307        run; quit;
+
+NOTE: The data set WORK.CHILDREN has 70 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+308
+309        data children; set children;
+310        Y = avg*n;
+311        logn = log(n);
+312        run;
+
+NOTE: There were 70 observations read from the data set WORK.CHILDREN.
+NOTE: The data set WORK.CHILDREN has 70 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+313        proc genmod data=children;
+314          class dur res educ;
+315          model Y = dur res educ / dist=poisson link=log offset = logn;
+316          estimate  'logrr(res=rural v suva)' res -1 1 0 /exp;
+317          estimate  'logrr(res=rural v urban)' res 0 1 -1 /exp;
+318          estimate  'logrr(res=urban v suva)' res -1 0 1 /exp;
+319        run;
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROC GENMOD iterated until a Newton-Raphson step changed no estimate by 1E-10. SAS 9.4 stops earlier by default
+      (CONVERGE=1E-4). Results can differ from SAS 9.4 in the trailing digits. JNUMERIC=SAS94 uses the documented SAS
+      9.4 method, or the closest reconstruction of it, for the stopping point of the fit; this has not been confirmed
+      against SAS 9.4 output.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

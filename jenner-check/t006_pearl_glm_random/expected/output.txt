@@ -1,0 +1,123 @@
+                                                   The Jenner System               04:43 Monday, December 28, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              Coat             3  1 2 3   
+                                              Batch            4  1 2 3 4 
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+
+                                                   The Jenner System               04:43 Monday, December 28, 2026     2
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Value                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                  11  305.0916667   27.7356061      5.75    <.0001
+                        Error                  36  173.6250000    4.8229167                    
+                        Corrected Total        47  478.7166667                                 
+
+                                       R-Square  Coeff Var  Root MSE  Value Mean
+                                       --------  ---------  --------  ----------
+                                       0.637312   2.904593  2.196114    75.60833
+
+                           Source            DF    Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           Coat               2  150.3879167   75.1939583     15.59    <.0001
+                           Batch              3  152.8516667   50.9505556     10.56    <.0001
+                           Batch*Coat         6    1.8520833    0.3086806      0.06    0.9988
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           Coat               2  150.3879167   75.1939583     15.59    <.0001
+                           Batch              3  152.8516667   50.9505556     10.56    <.0001
+                           Batch*Coat         6    1.8520833    0.3086806      0.06    0.9988
+
+                                                              Standard                    
+                             Parameter            Estimate       Error   t Value  Pr > |t|
+                             --------------  -------------  ----------  --------  --------
+                             Intercept       74.72500000 B  1.09805700     68.05    <.0001
+                             Coat       1    -3.90000000 B  1.55288710     -2.51    0.0167
+                             Coat       2     0.07500000 B  1.55288710      0.05    0.9617
+                             Coat       3     0.00000000 B           .         .         .
+                             Batch      1     0.90000000 B  1.55288710      0.58    0.5658
+                             Batch      2     3.62500000 B  1.55288710      2.33    0.0253
+                             Batch      3     4.27500000 B  1.55288710      2.75    0.0092
+                             Batch      4     0.00000000 B           .         .         .
+                             Batch*Coat 1 1  -0.02500000 B  2.19611399     -0.01    0.9910
+                             Batch*Coat 1 2  -0.17500000 B  2.19611399     -0.08    0.9369
+                             Batch*Coat 1 3   0.52500000 B  2.19611399      0.24    0.8124
+                             Batch*Coat 1 4   0.00000000 B           .         .         .
+                             Batch*Coat 2 1  -0.17500000 B  2.19611399     -0.08    0.9369
+                             Batch*Coat 2 2  -0.07500000 B  2.19611399     -0.03    0.9729
+                             Batch*Coat 2 3  -0.57500000 B  2.19611399     -0.26    0.7949
+                             Batch*Coat 2 4   0.00000000 B           .         .         .
+                             Batch*Coat 3 1   0.00000000 B           .         .         .
+                             Batch*Coat 3 2   0.00000000 B           .         .         .
+                             Batch*Coat 3 3   0.00000000 B           .         .         .
+                             Batch*Coat 3 4   0.00000000 B           .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                   The Jenner System               04:43 Monday, December 28, 2026     3
+
+                                                   The GLM Procedure
+                                                  Least Squares Means       
+
+                                                                      LSMEAN
+                                            Coat      Value LSMEAN    Number
+                                            --------  ------------  --------
+                                            1           73.1062500         1
+                                            2           76.7937500         2
+                                            3           76.9250000         3
+
+                                          Least Squares Means for effect Coat  
+                                          Pr > |t| for H0: LSMean(i)=LSMean(j) 
+                                      
+                                               Dependent Variable: Value       
+
+                                         i/j              1         2         3
+                                         --------  --------  --------  --------
+                                         1                     <.0001    <.0001
+                                         2           <.0001              0.8667
+                                         3           <.0001    0.8667          
+
+                                     Coat      Value LSMEAN  95% Confidence Limits
+                                     --------  ------------  ----------  ---------
+                                     1            73.106250   71.992769  74.219731
+                                     2            76.793750   75.680269  77.907231
+                                     3            76.925000   75.811519  78.038481
+
+                                          Least Squares Means for Effect Coat           
+
+                                                   Difference
+                                                      Between  95% Confidence Limits for
+                                      i         j       Means     LSMean(i)-LSMean(j)
+                               --------  --------  ----------  ------------  -----------
+                                      1         2   -3.687500     -5.262201    -2.112799
+                                      1         3   -3.818750     -5.393451    -2.244049
+                                      2         3   -0.131250     -1.705951     1.443451
+
+  NOTE: To ensure overall protection level, only probabilities associated with pre-planned comparisons should be used.
+
+                               Source      Type III Expected Mean Square                 
+                               ----------  ----------------------------------------------
+                               Coat        Var(Error) + 4 Var(Batch*Coat) + Q(Coat)      
+                               Batch       Var(Error) + 4 Var(Batch*Coat) + 12 Var(Batch)
+                               Batch*Coat  Var(Error) + 4 Var(Batch*Coat)                
+
+                       Tests of Hypotheses Using the Type III MS for Batch*Coat as an Error Term
+
+                       Source          DF  Mean Square   F Value    Pr > F
+                       --------  --------  -----------  --------  --------
+                       Coat             2     75.19396    243.60    <.0001
+

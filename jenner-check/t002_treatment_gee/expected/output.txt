@@ -1,0 +1,281 @@
+                                                   The Jenner System               04:43 Monday, December 28, 2026     1
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information       
+
+                                             Data Set            WORK.RESP1
+                                             Distribution          Binomial
+                                             Link Function            Logit
+                                             Dependent Variable        Resp
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+                                           Number of Events                49
+                                           Number of Trials               100
+
+
+                                                Class Level Information                       
+
+                         Class      Levels  Values                                            
+                         ---------  ------  --------------------------------------------------
+                         IDnew          25  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+                                            21 22 23 24 25                                    
+                         Center          1  1                                                 
+                         Treatment       2  A P                                               
+                         Sex             2  F M                                               
+                         Baseline        2  0 1                                               
+                         visit           4  1 2 3 4                                           
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  Resp   Frequency
+                                               -------  -----  ---------
+                                                     1  1             49
+                                                     2  0             51
+
+PROC GENMOD is modeling the probability that Resp='1'. One way to change this to model the probability that Resp='0' is
+to specify the DESCENDING option in the PROC statement.                                                                
+
+
+                                                 Parameter Information                     
+
+                            Parameter  Effect     Center  Treatment  Sex    Baseline  visit
+                            ---------  ---------  ------  ---------  -----  --------  -----
+                            Prm1       Intercept                                           
+                            Prm2       Center     1                                        
+                            Prm3       Treatment          A                                
+                            Prm4       Treatment          P                                
+                            Prm5       Sex                           F                     
+                            Prm6       Sex                           M                     
+                            Prm7       Age                                                 
+                            Prm8       Baseline                             0              
+                            Prm9       Baseline                             1              
+                            Prm10      visit                                          1    
+                            Prm11      visit                                          2    
+                            Prm12      visit                                          3    
+                            Prm13      visit                                          4    
+
+
+                                                  Algorithm converged.
+
+
+                                                 GEE Model Information             
+
+                                    Correlation Structure              Exchangeable
+                                    Subject Effect                IDnew (25 levels)
+                                    Number of Clusters                           25
+                                    Correlation Matrix Dimension                  4
+                                    Maximum Cluster Size                          4
+                                    Minimum Cluster Size                          4
+
+
+                                            Covariance Matrix (Model-Based)                               
+
+                         Prm1       Prm3       Prm5       Prm7       Prm8      Prm10      Prm11      Prm12
+             -----  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+             Prm1    1.565535  -0.278060  -0.136656  -0.035788  -0.008062  -0.191991  -0.194049  -0.191991
+             Prm3   -0.278060   0.670659   0.234932   0.000416  -0.290486   0.054673   0.015058   0.054673
+             Prm5   -0.136656   0.234932   0.988910  -0.002009  -0.230504   0.038313   0.009861   0.038313
+             Prm7   -0.035788   0.000416  -0.002009   0.001249  -0.005118   0.000592   0.000120   0.000592
+             Prm8   -0.008062  -0.290486  -0.230504  -0.005118   0.752944  -0.129890  -0.034506  -0.129890
+             Prm10  -0.191991   0.054673   0.038313   0.000592  -0.129890   0.407788   0.203352   0.221969
+             Prm11  -0.194049   0.015058   0.009861   0.000120  -0.034506   0.203352   0.390649   0.203352
+             Prm12  -0.191991   0.054673   0.038313   0.000592  -0.129890   0.221969   0.203352   0.407788
+
+
+                                             Covariance Matrix (Empirical)                                
+
+                         Prm1       Prm3       Prm5       Prm7       Prm8      Prm10      Prm11      Prm12
+             -----  ---------  ---------  ---------  ---------  ---------  ---------  ---------  ---------
+             Prm1    1.485354   0.090167  -0.059476  -0.032685  -0.306421  -0.141471   0.038605  -0.099514
+             Prm3    0.090167   0.918699   0.415262  -0.018521  -0.524315   0.170758   0.334786   0.160872
+             Prm5   -0.059476   0.415262   0.745328  -0.007795  -0.389454   0.009577   0.162775   0.043623
+             Prm7   -0.032685  -0.018521  -0.007795   0.001325   0.011477  -0.007972  -0.013755  -0.007945
+             Prm8   -0.306421  -0.524315  -0.389454   0.011477   0.764977  -0.072062  -0.161606  -0.034873
+             Prm10  -0.141471   0.170758   0.009577  -0.007972  -0.072062   0.557914   0.259585   0.322516
+             Prm11   0.038605   0.334786   0.162775  -0.013755  -0.161606   0.259585   0.416937   0.332304
+             Prm12  -0.099514   0.160872   0.043623  -0.007945  -0.034873   0.322516   0.332304   0.386767
+
+
+                                                  Algorithm converged.
+
+
+                                                 Exchangeable Working   
+                                                      Correlation       
+
+                                               Correlation  0.3210856136
+
+
+                                                    GEE Fit Criteria
+
+                                                    QIC    111.4651
+                                                    QICu   104.3837
+
+
+                                          Analysis Of GEE Parameter Estimates                  
+                                          Empirical Standard Error Estimates                   
+
+                                                    Standard   95% Confidence
+                        Parameter         Estimate     Error       Limits           Z  Pr > |Z|
+                        ---------  -----  --------  --------  -------  -------  -----  --------
+                        Intercept          -0.3337    1.2188  -2.7224   2.0550  -0.27    0.7842
+                        Center     1        0.0000    0.0000   0.0000   0.0000      .         .
+                        Treatment  A        1.7908    0.9585  -0.0878   3.6694   1.87    0.0617
+                        Treatment  P        0.0000    0.0000   0.0000   0.0000      .         .
+                        Sex        F        1.0264    0.8633  -0.6657   2.7185   1.19    0.2345
+                        Sex        M        0.0000    0.0000   0.0000   0.0000      .         .
+                        Age                 0.0118    0.0364  -0.0595   0.0832   0.32    0.7455
+                        Baseline   0       -3.2746    0.8746  -4.9888  -1.5604  -3.74    0.0002
+                        Baseline   1        0.0000    0.0000   0.0000   0.0000      .         .
+                        visit      1        1.1290    0.7469  -0.3349   2.5930   1.51    0.1306
+                        visit      2        0.2907    0.6457  -0.9748   1.5563   0.45    0.6525
+                        visit      3        1.1290    0.6219  -0.0899   2.3479   1.82    0.0695
+                        visit      4        0.0000    0.0000   0.0000   0.0000      .         .
+
+
+                                               Contrast Estimate Results                                              
+
+                             Mean        Mean           L'Beta  Standard              L'Beta          Chi-
+ Label                   Estimate  Confidence Limits  Estimate     Error  Alpha  Confidence Limits  Square  Pr > ChiSq
+ ----------------------  --------  --------  -------  --------  --------  -----  --------  -------  ------  ----------
+ Active vs Placebo         0.8570    0.4781   0.9751    1.7908    0.9585   0.05   -0.0878   3.6694    3.49      0.0617
+ Exp(Active vs Placebo)                                 5.9940    5.7452   0.05    0.9159  39.2269                    
+
+                                                   The Jenner System               04:43 Monday, December 28, 2026     2
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information       
+
+                                             Data Set            WORK.RESP1
+                                             Distribution          Binomial
+                                             Link Function            Logit
+                                             Dependent Variable        Resp
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+                                           Number of Events                49
+                                           Number of Trials               100
+
+
+                                                Class Level Information                       
+
+                         Class      Levels  Values                                            
+                         ---------  ------  --------------------------------------------------
+                         IDnew          25  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
+                                            21 22 23 24 25                                    
+                         Center          1  1                                                 
+                         Treatment       2  A P                                               
+                         Sex             2  F M                                               
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  Resp   Frequency
+                                               -------  -----  ---------
+                                                     1  1             49
+                                                     2  0             51
+
+PROC GENMOD is modeling the probability that Resp='1'. One way to change this to model the probability that Resp='0' is
+to specify the DESCENDING option in the PROC statement.                                                                
+
+
+                                                 Parameter Information             
+
+                                     Parameter  Effect     Center  Treatment  Sex  
+                                     ---------  ---------  ------  ---------  -----
+                                     Prm1       Intercept                          
+                                     Prm2       Center     1                       
+                                     Prm3       Treatment          A               
+                                     Prm4       Treatment          P               
+                                     Prm5       Sex                           F    
+                                     Prm6       Sex                           M    
+                                     Prm7       Age                                
+                                     Prm8       Baseline                           
+                                     Prm9       visit                              
+
+
+                                                  Algorithm converged.
+
+
+                                                 GEE Model Information             
+
+                                    Correlation Structure              Exchangeable
+                                    Subject Effect                IDnew (25 levels)
+                                    Number of Clusters                           25
+                                    Correlation Matrix Dimension                  4
+                                    Maximum Cluster Size                          4
+                                    Minimum Cluster Size                          4
+
+
+                                            Covariance Matrix (Model-Based)                    
+
+                                    Prm1       Prm3       Prm5       Prm7       Prm8       Prm9
+                        -----  ---------  ---------  ---------  ---------  ---------  ---------
+                        Prm1    2.174982  -0.544517  -0.313496  -0.040786  -0.611147  -0.070180
+                        Prm3   -0.544517   0.722168   0.246905   0.000157   0.333970  -0.013053
+                        Prm5   -0.313496   0.246905   1.035306  -0.002942   0.243984  -0.008624
+                        Prm7   -0.040786   0.000157  -0.002942   0.001283   0.004492  -0.000102
+                        Prm8   -0.611147   0.333970   0.243984   0.004492   0.774076  -0.028268
+                        Prm9   -0.070180  -0.013053  -0.008624  -0.000102  -0.028268   0.037837
+
+
+                                             Covariance Matrix (Empirical)                     
+
+                                    Prm1       Prm3       Prm5       Prm7       Prm8       Prm9
+                        -----  ---------  ---------  ---------  ---------  ---------  ---------
+                        Prm1    1.879711  -0.211953  -0.380426  -0.030181  -0.382246  -0.133724
+                        Prm3   -0.211953   0.920663   0.453887  -0.017035   0.589434  -0.063174
+                        Prm5   -0.380426   0.453887   0.711647  -0.008082   0.438917  -0.014743
+                        Prm7   -0.030181  -0.017035  -0.008082   0.001165  -0.011988   0.002703
+                        Prm8   -0.382246   0.589434   0.438917  -0.011988   0.824001  -0.026941
+                        Prm9   -0.133724  -0.063174  -0.014743   0.002703  -0.026941   0.045399
+
+
+                                                  Algorithm converged.
+
+
+                                                 Exchangeable Working   
+                                                      Correlation       
+
+                                               Correlation  0.3393202943
+
+
+                                                    GEE Fit Criteria
+
+                                                    QIC    110.0480
+                                                    QICu   102.7890
+
+
+                                          Analysis Of GEE Parameter Estimates                  
+                                           Empirical Standard Error Estimates                  
+
+                                                     Standard  95% Confidence
+                         Parameter         Estimate     Error      Limits           Z  Pr > |Z|
+                         ---------  -----  --------  --------  -------  ------  -----  --------
+                         Intercept          -2.2452    1.3710  -4.9324  0.4419  -1.64    0.1015
+                         Center     1        0.0000    0.0000   0.0000  0.0000      .         .
+                         Treatment  A        1.8396    0.9595  -0.0410  3.7202   1.92    0.0552
+                         Treatment  P        0.0000    0.0000   0.0000  0.0000      .         .
+                         Sex        F        1.0353    0.8436  -0.6181  2.6887   1.23    0.2197
+                         Sex        M        0.0000    0.0000   0.0000  0.0000      .         .
+                         Age                 0.0084    0.0341  -0.0585  0.0753   0.25    0.8048
+                         Baseline            3.2498    0.9077   1.4706  5.0289   3.58    0.0003
+                         visit              -0.2490    0.2131  -0.6666  0.1687  -1.17    0.2426
+
+
+                                               Contrast Estimate Results                                              
+
+                             Mean        Mean           L'Beta  Standard              L'Beta          Chi-
+ Label                   Estimate  Confidence Limits  Estimate     Error  Alpha  Confidence Limits  Square  Pr > ChiSq
+ ----------------------  --------  --------  -------  --------  --------  -----  --------  -------  ------  ----------
+ Active vs Placebo         0.8629    0.4898   0.9763    1.8396    0.9595   0.05   -0.0410   3.7202    3.68      0.0552
+ Exp(Active vs Placebo)                                 6.2941    6.0393   0.05    0.9598  41.2738                    
+ Placebo vs Active         0.1371    0.0237   0.5102   -1.8396    0.9595   0.05   -3.7202   0.0410    3.68      0.0552
+ Exp(Placebo vs Active)                                 0.1589    0.1524   0.05    0.0242   1.0418                    

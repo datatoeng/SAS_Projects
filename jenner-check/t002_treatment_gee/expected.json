@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-28T04:43:44.208961+00:00",
+  "_captured_run_id": "r_75842313ce0c44df9a63b4b0844369e7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.RESP has 100 observations and 10 variables.",
+    "NOTE: The data set WORK.RESP1 has 400 observations and 8 variables.",
+    "NOTE: There were 100 observations read from the data set WORK.RESP1."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
