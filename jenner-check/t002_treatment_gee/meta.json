@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_treatment_gee",
+  "source_file": "Generalized_Linear_Models/Treatment.sas",
+  "source_blob_sha": "3b5f6596276fce21b9156f5e8b1582db79eab09d",
+  "source_commit": "9a3e603d4ebe05abbceecf20c4c59c7865652366",
+  "notes": "Repeated-measures GEE (GENMOD) on the respiratory treatment data, from the data step through the two GEE models; unmodified. The first 100 rows are used."
+}

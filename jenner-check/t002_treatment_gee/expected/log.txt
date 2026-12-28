@@ -1,0 +1,92 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          data Resp;
+6          input  Center $ ID  Treatment $ Sex $ Age Baseline Resp1  Resp2  Resp3  Resp4 ;
+7          cards;
+119        ;;;;
+120        run; quit;
+
+NOTE: The data set WORK.RESP has 100 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        proc transpose data=Resp out=Resp1;
+123              by Center ID Treatment Sex  Age Baseline  ;
+124              var Resp1-Resp4;
+125           run;
+NOTE: The data set WORK.RESP1 has 400 observations and 8 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+126
+127        Data Resp1; set Resp1;
+128        IDnew = ID;
+129        rename Col1 = Resp;
+130        visit = 1;
+131        if _NAME_ = "Resp2" then visit =2;
+132        if _NAME_ = "Resp3" then visit =3;
+133        if _NAME_ = "Resp4" then visit =4;
+134        if Center = "2" then IDnew = ID + 100;
+135        obs = _N_;
+136        run; quit;
+
+NOTE: There were 100 observations read from the data set WORK.RESP1.
+NOTE: The data set WORK.RESP1 has 100 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+137
+138        Data Resp1; set Resp1;
+139        drop ID _NAME_ obs;
+140        run; quit;
+
+NOTE: There were 100 observations read from the data set WORK.RESP1.
+NOTE: The data set WORK.RESP1 has 100 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+141
+142        proc genmod data=Resp1 descending;
+143        class IDnew Center Treatment Sex Baseline visit;
+144        model Resp = Center Treatment Sex Age Baseline visit /dist=binomial link=logit;
+145        repeated subject=IDnew/type=exch covb;
+146        estimate 'Active vs Placebo' Treatment 1 -1 /exp;
+147        run;
+NOTE: PROC GENMOD is modeling the probability that Resp='1'. One way to change this to model the probability that Resp='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: Algorithm converged.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149        proc genmod data=Resp1 descending;
+150        class IDnew Center Treatment Sex;
+151        model Resp = Center Treatment Sex Age Baseline visit /dist=binomial link=logit;
+152        repeated subject=IDnew/type=exch covb;
+153        estimate 'Active vs Placebo' Treatment 1 -1 /exp;
+154        estimate 'Placebo vs Active' Treatment -1 1 /exp;
+155        run;
+NOTE: PROC GENMOD is modeling the probability that Resp='1'. One way to change this to model the probability that Resp='0' is to specify the DESCENDING option in the PROC statement.
+NOTE: Algorithm converged.
+NOTE: Algorithm converged.
+NOTE: The scale parameter was held fixed.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

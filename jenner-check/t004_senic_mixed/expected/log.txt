@@ -1,0 +1,34 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data Senic;
+5          input ID $ Length Age Risk Cul Xray Beds MedS $ Reg $ Census Nurses Facil;
+6          cards;
+120        ;;;;
+121
+
+NOTE: The data set WORK.SENIC has 100 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+122        proc mixed data=Senic;
+123        class MedS;
+124        model Length = MedS Age Census Age*Census / RESIDUAL solution outp = res influence;
+125        ods output influence=out ;
+126        estimate 'one unit increase in age at census 50' Age 1 Age*Census 50 / cl;
+127        estimate 'one unit increase in age at census 100' Age 1 Age*Census 100 / cl;
+128        estimate 'one unit increase in age at census 200' Age 1 Age*Census 200 / cl;
+129        estimate '50 unit increase in census at age 1' Census 50 Age*Census 50 / cl;
+130        estimate '50 unit increase in census at age 3' Census 50 Age*Census 150 / cl;
+131        estimate '50 unit increase in census at age 5' Census 50 Age*Census 250 / cl;
+132        run; quit;
+NOTE: The data set WORK.RES has 100 observations and 21 variables.
+NOTE: The data set WORK.OUT has 100 observations and 12 variables.
+NOTE: PROCEDURE MIXED used (Total process time):
+      real time           0.46 seconds
+      cpu time            0.46 seconds
+      
+

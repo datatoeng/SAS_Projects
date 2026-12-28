@@ -1,0 +1,35 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* the original script reads the Pearl data through this libname */
+5          libname MIE1413 ".";
+NOTE: Libref MIE1413 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_604fc2cf65c244f699cd632a544ad96b
+6
+7          data MIE1413.Pearl;
+8          input Value Coat $ Batch $ Obs $;
+9          cards;
+58         ;;;;
+59
+60
+
+NOTE: The data set MIE1413.PEARL has 48 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61         proc glm data=MIE1413.Pearl;
+62         class Coat Batch;
+63         model Value = Coat Batch Batch*Coat/ solution;
+64         random Batch Batch*Coat;
+65         lsmeans Coat / cl pdiff;
+66         test h = Coat e = Batch*Coat;
+67         run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

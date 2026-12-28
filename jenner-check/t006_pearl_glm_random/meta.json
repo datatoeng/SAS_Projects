@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_pearl_glm_random",
+  "source_file": "Anova_Mixed_Effects",
+  "source_blob_sha": "56413d29a06c1e3bc888d163d0dd7a284b68e73a",
+  "source_commit": "9a3e603d4ebe05abbceecf20c4c59c7865652366",
+  "notes": "Pearl data step plus PROC GLM with RANDOM and TEST h=Coat e=Batch*Coat; libname MIE1413 pointed at the working folder via autoexec."
+}

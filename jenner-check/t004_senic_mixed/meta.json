@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_senic_mixed",
+  "source_file": "Regression",
+  "source_blob_sha": "14dd9bc7b92e5be5529fdf5e2e7faa7a96a4a9b8",
+  "source_commit": "9a3e603d4ebe05abbceecf20c4c59c7865652366",
+  "notes": "SENIC data step plus the final PROC MIXED with the five-estimate block for the Age*Census interaction; unmodified."
+}

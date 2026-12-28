@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_pearl_mixed_type3",
+  "source_file": "Anova_Mixed_Effects",
+  "source_blob_sha": "56413d29a06c1e3bc888d163d0dd7a284b68e73a",
+  "source_commit": "9a3e603d4ebe05abbceecf20c4c59c7865652366",
+  "notes": "Pearl data step plus the PROC MIXED with method=type3; libname MIE1413 pointed at the working folder via autoexec."
+}

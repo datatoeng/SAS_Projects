@@ -1,0 +1,406 @@
+                                                   The Jenner System               04:43 Monday, December 28, 2026     1
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information        
+
+                                            Data Set            WORK.DISEASE
+                                            Distribution            Binomial
+                                            Link Function              Logit
+                                            Dependent Variable             Y
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+                                           Number of Events                31
+                                           Number of Trials               100
+
+
+                                                Class Level Information
+
+                                                Class    Levels  Values
+                                                -------  ------  ------
+                                                SES           3  1 2 3 
+                                                SECT          2  1 2   
+                                                SAVINGS       2  0 1   
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  Y      Frequency
+                                               -------  -----  ---------
+                                                     1  1             31
+                                                     2  0             69
+
+  PROC GENMOD is modeling the probability that Y='1'. One way to change this to model the probability that Y='0' is to
+  specify the DESCENDING option in the PROC statement.                                                                
+
+
+                                                 Parameter Information           
+
+                                      Parameter  Effect     SES    SECT   SAVINGS
+                                      ---------  ---------  -----  -----  -------
+                                      Prm1       Intercept                       
+                                      Prm2       AGE                             
+                                      Prm3       SES        1                    
+                                      Prm4       SES        2                    
+                                      Prm5       SES        3                    
+                                      Prm6       SECT              1             
+                                      Prm7       SECT              2             
+                                      Prm8       SAVINGS                  0      
+                                      Prm9       SAVINGS                  1      
+
+
+                                        Criteria For Assessing Goodness Of Fit       
+
+                                  Criterion                    DF     Value  Value/DF
+                                  ------------------------  -----  --------  --------
+                                  Log Likelihood                   -49.8806          
+                                  Full Log Likelihood              -49.8806          
+                                  AIC (smaller is better)          111.7611          
+                                  AICC (smaller is better)         112.6644          
+                                  BIC (smaller is better)          127.3922          
+
+
+                                                  Algorithm converged.
+
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                   
+
+                                                   Standard  Wald 95% Confidence        Wald
+                Parameter            DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+                ---------  -----  -----  --------  --------  ---------  --------  ----------  ----------
+                Intercept             1   -0.5354    0.7536    -2.0124    0.9417        0.50      0.4774
+                AGE                   1    0.0257    0.0137    -0.0012    0.0526        3.50      0.0614
+                SES        1          1    0.0185    0.6344    -1.2249    1.2620        0.00      0.9767
+                SES        2          1    0.6551    0.6668    -0.6518    1.9621        0.97      0.3259
+                SES        3          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SECT       1          1   -1.5558    0.5047    -2.5451   -0.5666        9.50      0.0021
+                SECT       2          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SAVINGS    0          1   -0.7485    0.5685    -1.8628    0.3657        1.73      0.1879
+                SAVINGS    1          0    0.0000    0.0000     0.0000    0.0000           .           .
+                Scale                 0    1.0000    0.0000     1.0000    1.0000                        
+
+                                       NOTE: The scale parameter was held fixed.
+
+
+                                                 Contrast Estimate Results                                                  
+
+                                   Mean        Mean           L'Beta  Standard              L'Beta          Chi-
+Label                          Estimate  Confidence Limits  Estimate     Error  Alpha  Confidence Limits  Square  Pr > ChiSq
+-----------------------------  --------  --------  -------  --------  --------  -----  --------  -------  ------  ----------
+Age estimate for 5 years         0.5321    0.4985   0.5654    0.1284    0.0687   0.05   -0.0062   0.2630    3.50      0.0614
+Exp(Age estimate for 5 years)                                 1.1370    0.0781   0.05    0.9939   1.3008                    
+Age estimate for 1 year          0.5064    0.4997   0.5131    0.0257    0.0137   0.05   -0.0012   0.0526    3.50      0.0614
+Exp(Age estimate for 1 year)                                  1.0260    0.0141   0.05    0.9988   1.0540                    
+
+                                                   The Jenner System               04:43 Monday, December 28, 2026     2
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information        
+
+                                            Data Set            WORK.DISEASE
+                                            Distribution            Binomial
+                                            Link Function              Logit
+                                            Dependent Variable             Y
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+                                           Number of Events                31
+                                           Number of Trials               100
+
+
+                                                Class Level Information
+
+                                                Class    Levels  Values
+                                                -------  ------  ------
+                                                SES           3  1 2 3 
+                                                SECT          2  1 2   
+                                                SAVINGS       2  0 1   
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  Y      Frequency
+                                               -------  -----  ---------
+                                                     1  1             31
+                                                     2  0             69
+
+  PROC GENMOD is modeling the probability that Y='1'. One way to change this to model the probability that Y='0' is to
+  specify the DESCENDING option in the PROC statement.                                                                
+
+
+                                                 Parameter Information           
+
+                                      Parameter  Effect     SES    SECT   SAVINGS
+                                      ---------  ---------  -----  -----  -------
+                                      Prm1       Intercept                       
+                                      Prm2       AGE                             
+                                      Prm3       SES        1                    
+                                      Prm4       SES        2                    
+                                      Prm5       SES        3                    
+                                      Prm6       SECT              1             
+                                      Prm7       SECT              2             
+                                      Prm8       SAVINGS                  0      
+                                      Prm9       SAVINGS                  1      
+                                      Prm10      SES*AGE    1                    
+                                      Prm11      SES*AGE    2                    
+                                      Prm12      SES*AGE    3                    
+
+
+                                        Criteria For Assessing Goodness Of Fit       
+
+                                  Criterion                    DF     Value  Value/DF
+                                  ------------------------  -----  --------  --------
+                                  Log Likelihood                   -47.4720          
+                                  Full Log Likelihood              -47.4720          
+                                  AIC (smaller is better)          110.9440          
+                                  AICC (smaller is better)         112.5264          
+                                  BIC (smaller is better)          131.7853          
+
+
+                                                  Algorithm converged.
+
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                   
+
+                                                   Standard  Wald 95% Confidence        Wald
+                Parameter            DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+                ---------  -----  -----  --------  --------  ---------  --------  ----------  ----------
+                Intercept             1   -0.5567    0.8977    -2.3163    1.2028        0.38      0.5351
+                AGE                   1    0.0286    0.0223    -0.0152    0.0724        1.64      0.2009
+                SES        1          1    0.7086    1.0413    -1.3324    2.7496        0.46      0.4962
+                SES        2          1   -1.1826    1.4566    -4.0374    1.6722        0.66      0.4168
+                SES        3          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SECT       1          1   -1.7350    0.5389    -2.7911   -0.6788       10.37      0.0013
+                SECT       2          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SAVINGS    0          1   -0.6442    0.5887    -1.7981    0.5097        1.20      0.2739
+                SAVINGS    1          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SES*AGE    1          1   -0.0235    0.0291    -0.0807    0.0336        0.65      0.4191
+                SES*AGE    2          1    0.0782    0.0524    -0.0246    0.1809        2.22      0.1359
+                SES*AGE    3          0    0.0000    0.0000     0.0000    0.0000           .           .
+                Scale                 0    1.0000    0.0000     1.0000    1.0000                        
+
+                                       NOTE: The scale parameter was held fixed.
+
+
+                                               Contrast Estimate Results                                                
+
+                               Mean        Mean           L'Beta  Standard              L'Beta          Chi-
+Label                      Estimate  Confidence Limits  Estimate     Error  Alpha  Confidence Limits  Square  Pr > ChiSq
+-------------------------  --------  --------  -------  --------  --------  -----  --------  -------  ------  ----------
+Age effect for SES 1         0.5063    0.4603   0.5522    0.0252    0.0940   0.05   -0.1590   0.2094    0.07      0.7887
+Exp(Age effect for SES 1)                                 1.0255    0.0964   0.05    0.8530   1.2329                    
+Age effect for SES 2         0.6303    0.5147   0.7328    0.5337    0.2424   0.05    0.0587   1.0087    4.85      0.0277
+Exp(Age effect for SES 2)                                 1.7052    0.4133   0.05    1.0604   2.7420                    
+Age effect for SES 3         0.5357    0.4810   0.5895    0.1429    0.1117   0.05   -0.0761   0.3619    1.64      0.2009
+Exp(Age effect for SES 3)                                 1.1536    0.1289   0.05    0.9267   1.4361                    
+
+                                                   The Jenner System               04:43 Monday, December 28, 2026     3
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information        
+
+                                            Data Set            WORK.DISEASE
+                                            Distribution            Binomial
+                                            Link Function              Logit
+                                            Dependent Variable             Y
+
+
+                                           Number of Observations Read    100
+                                           Number of Observations Used    100
+                                           Number of Events                31
+                                           Number of Trials               100
+
+
+                                                Class Level Information
+
+                                                Class    Levels  Values
+                                                -------  ------  ------
+                                                SES           3  1 2 3 
+                                                SECT          2  1 2   
+                                                SAVINGS       2  0 1   
+
+
+                                                   Response Profile     
+
+                                               Ordered             Total
+                                                 Value  Y      Frequency
+                                               -------  -----  ---------
+                                                     1  1             31
+                                                     2  0             69
+
+  PROC GENMOD is modeling the probability that Y='1'. One way to change this to model the probability that Y='0' is to
+  specify the DESCENDING option in the PROC statement.                                                                
+
+
+                                                 Parameter Information           
+
+                                      Parameter  Effect     SES    SECT   SAVINGS
+                                      ---------  ---------  -----  -----  -------
+                                      Prm1       Intercept                       
+                                      Prm2       AGE                             
+                                      Prm3       SES        1                    
+                                      Prm4       SES        2                    
+                                      Prm5       SES        3                    
+                                      Prm6       SECT              1             
+                                      Prm7       SECT              2             
+                                      Prm8       SAVINGS                  0      
+                                      Prm9       SAVINGS                  1      
+                                      Prm10      SES*AGE    1                    
+                                      Prm11      SES*AGE    2                    
+                                      Prm12      SES*AGE    3                    
+
+
+                                        Criteria For Assessing Goodness Of Fit       
+
+                                  Criterion                    DF     Value  Value/DF
+                                  ------------------------  -----  --------  --------
+                                  Log Likelihood                   -47.4720          
+                                  Full Log Likelihood              -47.4720          
+                                  AIC (smaller is better)          110.9440          
+                                  AICC (smaller is better)         112.5264          
+                                  BIC (smaller is better)          131.7853          
+
+
+                                                  Algorithm converged.
+
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                   
+
+                                                   Standard  Wald 95% Confidence        Wald
+                Parameter            DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+                ---------  -----  -----  --------  --------  ---------  --------  ----------  ----------
+                Intercept             1   -0.5567    0.8977    -2.3163    1.2028        0.38      0.5351
+                AGE                   1    0.0286    0.0223    -0.0152    0.0724        1.64      0.2009
+                SES        1          1    0.7086    1.0413    -1.3324    2.7496        0.46      0.4962
+                SES        2          1   -1.1826    1.4566    -4.0374    1.6722        0.66      0.4168
+                SES        3          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SECT       1          1   -1.7350    0.5389    -2.7911   -0.6788       10.37      0.0013
+                SECT       2          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SAVINGS    0          1   -0.6442    0.5887    -1.7981    0.5097        1.20      0.2739
+                SAVINGS    1          0    0.0000    0.0000     0.0000    0.0000           .           .
+                SES*AGE    1          1   -0.0235    0.0291    -0.0807    0.0336        0.65      0.4191
+                SES*AGE    2          1    0.0782    0.0524    -0.0246    0.1809        2.22      0.1359
+                SES*AGE    3          0    0.0000    0.0000     0.0000    0.0000           .           .
+                Scale                 0    1.0000    0.0000     1.0000    1.0000                        
+
+                                       NOTE: The scale parameter was held fixed.
+
+
+                                               Contrast Estimate Results                                                
+
+                               Mean        Mean           L'Beta  Standard              L'Beta          Chi-
+Label                      Estimate  Confidence Limits  Estimate     Error  Alpha  Confidence Limits  Square  Pr > ChiSq
+-------------------------  --------  --------  -------  --------  --------  -----  --------  -------  ------  ----------
+Age effect for SES 1         0.5013    0.4920   0.5105    0.0050    0.0188   0.05   -0.0318   0.0419    0.07      0.7887
+Exp(Age effect for SES 1)                                 1.0051    0.0189   0.05    0.9687   1.0428                    
+Age effect for SES 2         0.5267    0.5029   0.5503    0.1067    0.0485   0.05    0.0117   0.2017    4.85      0.0277
+Exp(Age effect for SES 2)                                 1.1126    0.0539   0.05    1.0118   1.2235                    
+Age effect for SES 3         0.5071    0.4962   0.5181    0.0286    0.0223   0.05   -0.0152   0.0724    1.64      0.2009
+Exp(Age effect for SES 3)                                 1.0290    0.0230   0.05    0.9849   1.0751                    
+
+                                                   The Jenner System               04:43 Monday, December 28, 2026     4
+
+                                                  The GENMOD Procedure
+
+                                                   Model Information        
+
+                                           Data Set            WORK.CHILDREN
+                                           Distribution              Poisson
+                                           Link Function                 Log
+                                           Dependent Variable              Y
+                                           Offset Variable              logn
+
+
+                                           Number of Observations Read     70
+                                           Number of Observations Used     70
+
+
+                                                Class Level Information            
+
+                                     Class  Levels  Values                         
+                                     -----  ------  -------------------------------
+                                     dur         6  0-4 10-14 15-19 20-24 25-29 5-9
+                                     res         3  Suva rural urban               
+                                     educ        4  lower none sec+ upper          
+
+
+                                                 Parameter Information          
+
+                                       Parameter  Effect     dur    res    educ 
+                                       ---------  ---------  -----  -----  -----
+                                       Prm1       Intercept                     
+                                       Prm2       dur        0-4                
+                                       Prm3       dur        10-14              
+                                       Prm4       dur        15-19              
+                                       Prm5       dur        20-24              
+                                       Prm6       dur        25-29              
+                                       Prm7       dur        5-9                
+                                       Prm8       res               Suva        
+                                       Prm9       res               rural       
+                                       Prm10      res               urban       
+                                       Prm11      educ                     lower
+                                       Prm12      educ                     none 
+                                       Prm13      educ                     sec+ 
+                                       Prm14      educ                     upper
+
+
+                                        Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                    DF       Value  Value/DF
+                                 ------------------------  -----  ----------  --------
+                                 Deviance                     59     70.6526    1.1975
+                                 Scaled Deviance              59     70.6526    1.1975
+                                 Pearson Chi-Square           59     71.5057    1.2120
+                                 Scaled Pearson X2            59     71.5057    1.2120
+                                 Log Likelihood                   49456.1204          
+                                 Full Log Likelihood               -250.0663          
+                                 AIC (smaller is better)            522.1327          
+                                 AICC (smaller is better)           526.6844          
+                                 BIC (smaller is better)            546.8661          
+
+
+                                                  Algorithm converged.
+
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                   
+
+                                                   Standard  Wald 95% Confidence        Wald
+                Parameter            DF  Estimate     Error        Limits         Chi-Square  Pr > ChiSq
+                ---------  -----  -----  --------  --------  ---------  --------  ----------  ----------
+                Intercept             1    0.8909    0.0385     0.8154    0.9664      534.30      <.0001
+                dur        0-4        1   -0.9977    0.0528    -1.1010   -0.8943      357.66      <.0001
+                dur        10-14      1    0.3729    0.0372     0.3000    0.4458      100.53      <.0001
+                dur        15-19      1    0.6166    0.0370     0.5441    0.6891      278.07      <.0001
+                dur        20-24      1    0.7878    0.0370     0.7152    0.8604      452.38      <.0001
+                dur        25-29      1    0.9791    0.0351     0.9103    1.0479      777.93      <.0001
+                dur        5-9        0    0.0000    0.0000     0.0000    0.0000           .           .
+                res        Suva       1   -0.1123    0.0325    -0.1759   -0.0486       11.94      0.0006
+                res        rural      1    0.0390    0.0246    -0.0093    0.0872        2.50      0.1136
+                res        urban      0    0.0000    0.0000     0.0000    0.0000           .           .
+                educ       lower      1    0.1247    0.0300     0.0659    0.1835       17.29      <.0001
+                educ       none       1    0.1017    0.0310     0.0409    0.1624       10.76      0.0010
+                educ       sec+       1   -0.2079    0.0561    -0.3178   -0.0981       13.76      0.0002
+                educ       upper      0    0.0000    0.0000     0.0000    0.0000           .           .
+                Scale                 0    1.0000    0.0000     1.0000    1.0000                        
+
+                                       NOTE: The scale parameter was held fixed.
+
+
+                                                 Contrast Estimate Results                                                  
+
+                                   Mean        Mean           L'Beta  Standard              L'Beta          Chi-
+Label                          Estimate  Confidence Limits  Estimate     Error  Alpha  Confidence Limits  Square  Pr > ChiSq
+-----------------------------  --------  --------  -------  --------  --------  -----  --------  -------  ------  ----------
+logrr(res=rural v suva)          1.1632    1.1004   1.2297    0.1512    0.0283   0.05    0.0957   0.2067   28.50      <.0001
+Exp(logrr(res=rural v suva))                                  1.1632    0.0330   0.05    1.1004   1.2297                    
+logrr(res=rural v urban)         1.0397    0.9907   1.0911    0.0390    0.0246   0.05   -0.0093   0.0872    2.50      0.1136
+Exp(logrr(res=rural v urban))                                 1.0397    0.0256   0.05    0.9907   1.0911                    
+logrr(res=urban v suva)          1.1188    1.0498   1.1924    0.1123    0.0325   0.05    0.0486   0.1759   11.94      0.0006
+Exp(logrr(res=urban v suva))                                  1.1188    0.0364   0.05    1.0498   1.1924                    

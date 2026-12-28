@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_disease_genmod",
+  "source_file": "Generalized_Linear_Models/Diseaseoutbreak_children.sas",
+  "source_blob_sha": "6b1b76193151996c38438c8b1a8459c3b5abc2a3",
+  "source_commit": "9a3e603d4ebe05abbceecf20c4c59c7865652366",
+  "notes": "Full script: logistic GENMOD models of disease outbreak with age/SES contrasts, plus Poisson-rate GENMOD for the children data; unmodified, runs on the first 100 rows of each inline dataset."
+}
